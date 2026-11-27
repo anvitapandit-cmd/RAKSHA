@@ -1,0 +1,15 @@
+# One command:  docker compose up --build   then open http://localhost:8000
+# Works with NO keys. Optional: export SARVAM_API_KEY=... first for Sarvam speech, translation and voice replies.
+services:
+  raksha:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      DB_PATH: /app/data/raksha.db
+    volumes:
+      - raksha-data:/app/data
+    restart: unless-stopped
+volumes:
+  raksha-data:
