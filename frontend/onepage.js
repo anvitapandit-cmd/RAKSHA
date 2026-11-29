@@ -38,7 +38,9 @@
   // highlight the section being read
   const links = $$('#tabs button');
   const spy = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) { const id = en.target.id.replace('tab-', ''); links.forEach(l => l.classList.toggle('active', l.dataset.tab === id)); }
+    if (en.isIntersecting) { const id = en.target.id.replace('tab-', ''); links.forEach(l => l.classList.toggle('active', l.dataset.tab === id));
+      const a = links.find(l => l.dataset.tab === id), n = $('#tabs');
+      if (a && n.scrollWidth > n.clientWidth) n.scrollTo({ left: a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); }
   }), { rootMargin: '-35% 0px -60% 0px' });
   [$('#tab-home'), ...tabs].forEach(s => s && spy.observe(s));
 

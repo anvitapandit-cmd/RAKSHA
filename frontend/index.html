@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Raksha — Disaster Intelligence &amp; Response Assistant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="voice.css">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="mobile.css">
 </head>
 <body>
 
@@ -30,6 +31,7 @@
     <button data-tab="sitrep">Situation Report</button>
   </nav>
   <div class="status" id="status"><span class="dot"></span><span id="status-text">connecting…</span></div>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tabs"><span></span><span></span><span></span></button>
 </header>
 
 <main>
@@ -303,5 +305,16 @@
 <script src="voice.js"></script>
 <script src="voice-ask.js"></script>
 <script src="onepage.js"></script>
+<script>
+(function(){
+  var top=document.querySelector('.top'),b=document.getElementById('burger'),t=document.getElementById('tabs');
+  if(!top||!b||!t)return;
+  function set(o){top.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!top.classList.contains('menu-open'));});
+  t.addEventListener('click',function(e){if(e.target.closest('button'))set(false);});
+  document.addEventListener('click',function(e){if(!top.contains(e.target))set(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>1000)set(false);});
+})();
+</script>
 </body>
 </html>
