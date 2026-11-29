@@ -325,5 +325,20 @@
   });
   window.addEventListener('beforeunload', stopSpeech);
 
+  /* ---------- try-an-example buttons (work without a microphone) ---------- */
+  const exBox = $('#rp-examples');
+  if (exBox && typeof SAMPLES !== 'undefined') {
+    exBox.innerHTML = SAMPLES.map((s, i) => `<button class="chip" data-i="${i}" type="button">${esc(s.label)}</button>`).join('');
+    exBox.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b || v.mode === 'processing') return;
+      const s = SAMPLES[+b.dataset.i];
+      abortListening(); stopSpeech();
+      if (v.reportId) reset();
+      v.lang = s.lang; el.lang.value = s.lang;
+      const sel = $('#lang'); if (sel) sel.value = s.lang;
+      submit(s.text);
+    });
+  }
+
   reset();
 })();

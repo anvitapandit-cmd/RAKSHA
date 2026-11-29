@@ -34,6 +34,7 @@
 <!-- ============ REPORT ============ -->
 <section id="tab-report" class="tab active">
   <div class="rp">
+    <div class="rp-top"><a class="rp-call" href="tel:112">Emergency? Call 112</a></div>
     <div class="rp-head">
       <p class="eyebrow">Citizen report</p>
       <h1>Tell us what is happening.</h1>
@@ -67,6 +68,9 @@
         <button class="btn" id="rp-send" type="button">Send</button>
         <button class="btn ghost" id="rp-gps" type="button">Share my location</button>
       </div>
+
+      <p class="lbl rp-exlbl">Try an example</p>
+      <div id="rp-examples" class="chips rp-examples"></div>
 
       <div id="rp-map-wrap" class="rp-map-wrap" hidden>
         <div id="rp-map"></div>
@@ -259,5 +263,6 @@
 <script src="public.js"></script>
 <script src="sim.js"></script>
 <script src="voice.js"></script>
+<script src="voice-ask.js"></script>
 </body>
 </html>

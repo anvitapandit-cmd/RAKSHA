@@ -48,3 +48,12 @@
 @media (max-width: 700px) { .rp { padding-top: 24px; } .rp-card, .rp-final { padding-left: 16px; padding-right: 16px; } .vf-mic { width: 92px; height: 92px; } .rp-msg { max-width: 94%; } }
 @media (prefers-reduced-motion: reduce) { .vf-mic, .vf-mic::before, .vf-ico { animation: none !important; transition: none; } }
 @media print { #tab-report { display: none !important; } }
+
+/* emergency call button + examples */
+.rp-top { text-align: center; margin-bottom: 18px; }
+.rp-call { display: inline-block; border: 2px solid var(--ink); padding: 10px 22px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); text-decoration: none; background: #fff; }
+.rp-call:hover, .rp-call:focus-visible { background: var(--ink); color: #fff; }
+.rp-exlbl { text-align: center; margin-top: 22px; }
+.rp-examples { justify-content: center; }
+.chat-input select { width: auto; }
+@media print { .rp-top { display: none !important; } }
