@@ -49,7 +49,7 @@
       const draw = () => {
         an.getByteFrequencyData(buf);
         g.clearRect(0, 0, el.wave.width, el.wave.height);
-        g.fillStyle = '#0a0a0a';
+        g.fillStyle = '#3f8a62';
         const bars = 36, bw = el.wave.width / bars;
         for (let i = 0; i < bars; i++) {
           const h = Math.max(3, (buf[i] / 255) * el.wave.height);
