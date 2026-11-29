@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="public.css">
 <link rel="stylesheet" href="voice.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 
@@ -21,7 +22,8 @@
     <span class="sub">Disaster Intelligence &amp; Response Assistant</span>
   </div>
   <nav class="tabs" id="tabs">
-    <button data-tab="report" class="active">Report</button>
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="report">Report</button>
     <button data-tab="public">Public View</button>
     <button data-tab="center">Control Room</button>
     <button data-tab="assistant">Assistant</button>
@@ -31,6 +33,41 @@
 </header>
 
 <main>
+
+<!-- ============ HOME ============ -->
+<section id="tab-home" class="hm">
+  <div class="hm-hero">
+    <div class="hm-copy">
+      <p class="eyebrow">Voice-first emergency reporting</p>
+      <h1>Say what is happening.<br><em>Raksha</em> does the rest.</h1>
+      <p class="lede">Speak in Marathi, Hindi or English. Raksha asks for anything that is missing, turns it into a clear, prioritised report for the control room, and answers back in your language.</p>
+      <div class="hm-cta"><button class="btn" type="button" data-go="report">Report an emergency</button><button class="btn ghost" type="button" data-go="center">See the live picture</button></div>
+      <p class="mute small">In immediate danger, call <a class="hm-112" href="tel:112">112</a> first.</p>
+    </div>
+    <div class="hm-visual" aria-hidden="true">
+      <div class="hm-orb"><span class="vf-ico"></span></div>
+      <div class="hm-float f1">पाणी शिरले आहे, ५ जण अडकले</div>
+      <div class="hm-float f2"><b>Flood</b> · Karve Road</div>
+      <div class="hm-float f3">Priority <b>Critical</b></div>
+      <div class="hm-float f4">Marathi · Hindi · English</div>
+    </div>
+  </div>
+  <div class="hm-strip card-glass panel"><div class="hm-stat"><div class="n">3</div><div class="t">languages, spoken or typed</div></div><div class="hm-stat"><div class="n">0</div><div class="t">API keys needed to run</div></div><div class="hm-stat"><div class="n">100%</div><div class="t">of reports start unverified</div></div><div class="hm-stat"><div class="n">1</div><div class="t">human decides, always</div></div></div>
+  <h2 class="hm-h">How it works</h2>
+  <div class="hm-grid3">
+    <div class="hm-card"><div class="no">1</div><h3>Speak</h3><p>Tap the microphone and describe the emergency in your own language. No forms to fill in.</p></div>
+    <div class="hm-card"><div class="no">2</div><h3>Raksha asks</h3><p>If the area, the incident or the number of people is missing, Raksha asks out loud and listens for your answer.</p></div>
+    <div class="hm-card"><div class="no">3</div><h3>Control room sees</h3><p>A prioritised report lands on a live map with the reasons behind its score, grouped with similar reports nearby.</p></div>
+  </div>
+  <h2 class="hm-h">What is inside</h2>
+  <div class="hm-grid4">
+    <div class="hm-card"><h3>Report</h3><p>Guided voice report with a live location map.</p></div>
+    <div class="hm-card"><h3>Public view</h3><p>Anonymised live map and spoken Q&amp;A for citizens.</p></div>
+    <div class="hm-card"><h3>Control room</h3><p>Explainable priorities, hotspots and resource needs.</p></div>
+    <div class="hm-card"><h3>Situation report</h3><p>One-click briefing in English, Hindi or Marathi.</p></div>
+  </div>
+  <div class="hm-cta2"><h2>Ready? Tell us what is happening.</h2><button class="btn" type="button" data-go="report">Start a voice report</button></div>
+</section>
 
 <!-- ============ REPORT ============ -->
 <section id="tab-report" class="tab active">
@@ -265,5 +302,6 @@
 <script src="sim.js"></script>
 <script src="voice.js"></script>
 <script src="voice-ask.js"></script>
+<script src="onepage.js"></script>
 </body>
 </html>
