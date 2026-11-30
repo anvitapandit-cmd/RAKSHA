@@ -1,6 +1,13 @@
 /* Raksha: mobile layer. Loaded LAST; only affects small screens and touch devices. */
 html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
 img, canvas, svg { max-width: 100%; }
+.burger { display: none; order: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(63,125,90,.25); background: rgba(255,255,255,.75);
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer; padding: 0; box-shadow: 0 4px 14px rgba(63,125,90,.12); }
+.burger span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--g1); transition: transform .3s var(--ease), opacity .2s; }
+.top.open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.top.open .burger span:nth-child(2) { opacity: 0; }
+.top.open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@keyframes menuin { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
 .top { padding-top: calc(12px + env(safe-area-inset-top)); }
 
 @media (max-width: 1000px) {
@@ -9,10 +16,13 @@ img, canvas, svg { max-width: 100%; }
   .mark { font-size: 22px; letter-spacing: .26em; }
   .sub { display: none; }
   .status { order: 2; font-size: 11px; }
-  .tabs { order: 3; width: 100%; margin: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 99px; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs button { flex: 0 0 auto; white-space: nowrap; padding: 9px 14px; font-size: 12px; }
-  .tab, .hm { scroll-margin-top: 124px; }
+  .burger { display: flex; }
+  .tabs { display: none; position: absolute; top: calc(100% + 8px); left: 12px; right: 12px; margin: 0; flex-direction: column; gap: 2px; padding: 8px;
+    border-radius: 24px; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+    border: 1px solid var(--glass-edge); box-shadow: 0 24px 60px rgba(63,125,90,.22); }
+  .top.open .tabs { display: flex; animation: menuin .3s var(--ease) both; }
+  .tabs button { width: 100%; text-align: left; padding: 14px 18px; font-size: 13px; border-radius: 16px; }
+  .tab, .hm { scroll-margin-top: 84px; }
   main { padding: 0 16px 40px; }
   .tab { padding: 22px 0 20px; }
   .hero { padding: 26px 0 18px; } .hero h1, h1 { font-size: 36px; } .h1s { font-size: 30px; }
@@ -73,20 +83,3 @@ img, canvas, svg { max-width: 100%; }
   body::after { display: none; }
 }
 @media (max-width: 380px) { .hm-copy h1, h1 { font-size: 32px; } .vf-mic { width: 88px; height: 88px; } .tabs button { padding: 8px 11px; } }
-
-/* ---------- hamburger menu ---------- */
-.burger { display: none; }
-
-@media (max-width: 1000px) {
-  .burger { order: 3; display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 11px; background: none; border: 1px solid var(--ink); cursor: pointer; }
-  .burger span { display: block; height: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
-  .top.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .top.menu-open .burger span:nth-child(2) { opacity: 0; }
-  .top.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .top .tabs { display: none; position: absolute; left: 0; right: 0; top: 100%; width: auto; flex-direction: column; gap: 0; overflow: visible; padding: 6px 16px 12px; background: #fff; border-radius: 0; border-bottom: 1px solid var(--ink); box-shadow: 0 14px 24px rgba(0,0,0,.08); }
-  .top.menu-open .tabs { display: flex; }
-  .top .tabs button { width: 100%; text-align: left; padding: 15px 4px; font-size: 13px; border-bottom: 1px solid var(--line); border-radius: 0; }
-  .top .tabs button:last-child { border-bottom: none; }
-  .top .tabs button.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--line); }
-}

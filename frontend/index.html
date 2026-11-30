@@ -30,8 +30,8 @@
     <button data-tab="assistant">Assistant</button>
     <button data-tab="sitrep">Situation Report</button>
   </nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="status" id="status"><span class="dot"></span><span id="status-text">connecting…</span></div>
-  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tabs"><span></span><span></span><span></span></button>
 </header>
 
 <main>
@@ -305,16 +305,5 @@
 <script src="voice.js"></script>
 <script src="voice-ask.js"></script>
 <script src="onepage.js"></script>
-<script>
-(function(){
-  var top=document.querySelector('.top'),b=document.getElementById('burger'),t=document.getElementById('tabs');
-  if(!top||!b||!t)return;
-  function set(o){top.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);}
-  b.addEventListener('click',function(e){e.stopPropagation();set(!top.classList.contains('menu-open'));});
-  t.addEventListener('click',function(e){if(e.target.closest('button'))set(false);});
-  document.addEventListener('click',function(e){if(!top.contains(e.target))set(false);});
-  window.addEventListener('resize',function(){if(window.innerWidth>1000)set(false);});
-})();
-</script>
 </body>
 </html>

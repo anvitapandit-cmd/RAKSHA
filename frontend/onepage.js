@@ -18,11 +18,19 @@
   document.addEventListener('click', e => {
     if (bypass) return;
     const nav = e.target.closest('#tabs button');
-    if (nav) { e.stopImmediatePropagation(); e.preventDefault(); return go(nav.dataset.tab); }
+    if (nav) { e.stopImmediatePropagation(); e.preventDefault(); setMenu(false); return go(nav.dataset.tab); }
     const g = e.target.closest('[data-go]');
     if (g) { e.preventDefault(); go(g.dataset.go); }
     if (e.target.closest('.brand')) go('home');
   }, true);
+
+  // hamburger menu (phones)
+  const top = $('.top'), burger = $('#burger');
+  const setMenu = open => { top.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  burger.addEventListener('click', e => { e.stopPropagation(); setMenu(!top.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!e.target.closest('.tabs') && !e.target.closest('#burger')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (innerWidth > 1000) setMenu(false); });
 
   // start the two maps that used to start on tab click
   bypass = true;
