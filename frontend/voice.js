@@ -94,12 +94,7 @@
           }
         } catch (e) { /* fall back to browser voice */ }
       }
-      if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = CODES[lang] || 'en-IN';
-        u.onend = end; u.onerror = end;
-        speechSynthesis.speak(u);
-      } else end();
+      if (window.rakshaBrowserSay) window.rakshaBrowserSay(text, lang, end); else end();
     });
   }
 
