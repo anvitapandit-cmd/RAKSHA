@@ -1,0 +1,26 @@
+/* Raksha: language gate + language switch. */
+.lg { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 24px; text-align: center;
+  background: linear-gradient(165deg, rgba(252,253,249,.92), rgba(235,246,232,.94)); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease), visibility .6s; }
+.lg.out { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
+.has-lang #langgate { display: none; }
+body.lg-open { overflow: hidden; }
+.lg-in { max-width: 760px; width: 100%; animation: rise .9s var(--ease) both; }
+.lg-mark { font-family: var(--serif); font-size: 30px; letter-spacing: .34em; color: var(--g1); margin-bottom: 26px; }
+.lg-in h1 { font-size: 46px; margin-bottom: 6px; }
+.lg-in h1 span { display: block; font-family: var(--sans); font-size: 22px; font-weight: 400; color: var(--mute); margin-top: 8px; }
+.lg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+.lg-card { font: inherit; cursor: pointer; padding: 30px 14px; border-radius: 26px; border: 1px solid var(--glass-edge); color: var(--ink);
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.55)); box-shadow: var(--shadow); transition: transform .35s var(--ease), box-shadow .35s;
+  animation: rise .9s var(--ease) both; }
+.lg-card:nth-child(1) { animation-delay: .15s; } .lg-card:nth-child(2) { animation-delay: .25s; } .lg-card:nth-child(3) { animation-delay: .35s; }
+.lg-card:hover, .lg-card:focus-visible { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(63,125,90,.22); outline: none; }
+.lg-card b { display: block; font-size: 34px; font-weight: 500; font-family: var(--sans); }
+.lg-card small { color: var(--mute); font-size: 13px; }
+.ui-lang { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(255,255,255,.55); border: 1px solid var(--glass-edge); order: 2; }
+.ui-lang button { border: none; background: none; font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 99px; color: var(--mute); cursor: pointer; transition: background .25s, color .25s; }
+.ui-lang button.on { background: #fff; color: var(--g1); box-shadow: 0 3px 10px rgba(63,125,90,.16); font-weight: 600; }
+html:not([lang="en"]) h1, html:not([lang="en"]) h2, html:not([lang="en"]) h3, html:not([lang="en"]) .vf-state, html:not([lang="en"]) .hm-copy h1 em { font-family: var(--sans); font-weight: 500; letter-spacing: 0; line-height: 1.2; }
+@media (max-width: 700px) { .lg-grid { grid-template-columns: 1fr; gap: 12px; } .lg-in h1 { font-size: 34px; } .lg-card { padding: 18px; } .lg-card b { font-size: 28px; }
+  .status #status-text { display: none; } .ui-lang button { padding: 6px 9px; } }
+@media (prefers-reduced-motion: reduce) { .lg, .lg-in, .lg-card { animation: none !important; transition: none !important; } }

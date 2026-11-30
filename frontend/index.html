@@ -14,8 +14,22 @@
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="lang.css">
+<script>if(localStorage.getItem("raksha_lang"))document.documentElement.classList.add("has-lang")</script>
 </head>
 <body>
+
+<div id="langgate" class="lg" role="dialog" aria-modal="true" aria-label="Choose your language">
+  <div class="lg-in">
+    <div class="lg-mark">RAKSHA</div>
+    <h1>Choose your language<span>अपनी भाषा चुनें · तुमची भाषा निवडा</span></h1>
+    <div class="lg-grid">
+      <button class="lg-card" type="button" data-l="en"><b>English</b><small>Continue in English</small></button>
+      <button class="lg-card" type="button" data-l="hi"><b>हिन्दी</b><small>हिन्दी में जारी रखें</small></button>
+      <button class="lg-card" type="button" data-l="mr"><b>मराठी</b><small>मराठीत सुरू ठेवा</small></button>
+    </div>
+  </div>
+</div>
 
 <header class="top">
   <div class="brand">
@@ -30,6 +44,7 @@
     <button data-tab="assistant">Assistant</button>
     <button data-tab="sitrep">Situation Report</button>
   </nav>
+  <div class="ui-lang" id="ui-lang"><button type="button" data-l="en">EN</button><button type="button" data-l="hi">हि</button><button type="button" data-l="mr">म</button></div>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="status" id="status"><span class="dot"></span><span id="status-text">connecting…</span></div>
 </header>
@@ -305,5 +320,6 @@
 <script src="voice.js"></script>
 <script src="voice-ask.js"></script>
 <script src="onepage.js"></script>
+<script src="i18n-ui.js"></script>
 </body>
 </html>
