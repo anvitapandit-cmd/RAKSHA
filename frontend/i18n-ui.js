@@ -142,9 +142,10 @@
     if (el.closest && el.closest('#langgate')) return;
     ATTR.forEach(a => {
       if (!el.hasAttribute(a)) return;
-      const key = 'o' + a; if (!(key in el.dataset)) el.dataset[key] = el.getAttribute(a);
-      const i = IDX[lang], t = i < 0 ? null : tr(el.dataset[key], i);
-      el.setAttribute(a, t || el.dataset[key]);
+      const key = 'data-o-' + a;
+      if (!el.hasAttribute(key)) el.setAttribute(key, el.getAttribute(a));
+      const base = el.getAttribute(key), i = IDX[lang], t = i < 0 ? null : tr(base, i);
+      el.setAttribute(a, t || base);
     });
   }
   function apply(root) {
@@ -177,7 +178,9 @@
   });
   new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { if (lang !== 'en') apply(n); }))).observe(document.body, { childList: true, subtree: true });
 
+  // The picker shows on every visit. A previously chosen language is applied quietly underneath it.
   const saved = localStorage.getItem(SAVED);
-  if (saved && IDX[saved] !== undefined) { setLang(saved, false); const g = $('#langgate'); if (g) g.remove(); }
-  else { document.body.classList.add('lg-open'); $$('#ui-lang button').forEach(b => b.classList.toggle('on', b.dataset.l === 'en')); }
+  if (saved && IDX[saved] !== undefined) setLang(saved, false);
+  document.body.classList.add('lg-open');
+  $$('#ui-lang button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
 })();
